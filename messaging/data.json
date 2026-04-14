@@ -1,0 +1,435 @@
+{
+  "users": [],
+  "conversations": [
+    {
+      "conversation_id": "messaging_conversation_60c2c1c2e091",
+      "title": "Invoice Consolidation Process",
+      "participant_ids": [
+        "npc_004",
+        "npc_005",
+        "npc_003"
+      ],
+      "messages": [
+        {
+          "sender_id": "npc_004",
+          "timestamp": 1676884200,
+          "content": "I've just finished consolidating the invoices and updated the spreadsheet. Please review the updates.",
+          "attachment_name": "Consolidated_Invoices.xlsx"
+        }
+      ],
+      "last_updated": 1676884200
+    },
+    {
+      "conversation_id": "messaging_conversation_03ecf92bb2ed",
+      "title": "Audit Process for Invoice Discrepancies",
+      "participant_ids": [
+        "npc_004",
+        "persona_001"
+      ],
+      "messages": [
+        {
+          "sender_id": "npc_004",
+          "timestamp": 1712475000,
+          "content": "Hi team, I have triggered the audit process due to discrepancies in invoices. Let's coordinate the investigation.",
+          "attachment_name": ""
+        }
+      ],
+      "last_updated": 1712475000
+    },
+    {
+      "conversation_id": "messaging_conversation_7d37a56e7382",
+      "title": "Finalized Expense Report Preparation",
+      "participant_ids": [
+        "npc_004",
+        "persona_001"
+      ],
+      "messages": [
+        {
+          "sender_id": "npc_004",
+          "timestamp": 1680878400,
+          "content": "I have finalized the expense report and sent it to Victor for approval. Let me know if I need to make any changes.",
+          "attachment_name": ""
+        }
+      ],
+      "last_updated": 1680878400
+    },
+    {
+      "conversation_id": "messaging_conversation_218d1ddc5598",
+      "title": "Expense Report Approval Process",
+      "participant_ids": [
+        "persona_001",
+        "npc_004"
+      ],
+      "messages": [
+        {
+          "sender_id": "persona_001",
+          "timestamp": 1680868800,
+          "content": "I have received the finalized expense report and will review it shortly. If I have any questions, I\u2019ll reach out.",
+          "attachment_name": ""
+        },
+        {
+          "sender_id": "npc_004",
+          "timestamp": 1680868800,
+          "content": "Great, please let me know if you need further details or clarifications.",
+          "attachment_name": ""
+        }
+      ],
+      "last_updated": 1680868800
+    },
+    {
+      "conversation_id": "messaging_conversation_20c78a24b891",
+      "title": "Daily Coordination Meeting",
+      "participant_ids": [
+        "persona_003",
+        "npc_001",
+        "npc_010"
+      ],
+      "messages": [
+        {
+          "sender_id": "persona_003",
+          "timestamp": 1680860400000,
+          "content": "I've reviewed the daily needs and organized the schedule. Please ensure you're on track!",
+          "attachment_name": "",
+          "message_id": "msg_site_schedule_update_001"
+        }
+      ],
+      "last_updated": 1680860400000
+    },
+    {
+      "conversation_id": "messaging_conversation_5faf4f3e03f9",
+      "title": "Daily Log Review",
+      "participant_ids": [
+        "npc_001",
+        "npc_003"
+      ],
+      "messages": [
+        {
+          "sender_id": "npc_001",
+          "timestamp": 1680847200,
+          "content": "I've entered the daily log for today. Please take a look.",
+          "attachment_name": "",
+          "message_id": "msg_daily_log_entry_001"
+        }
+      ],
+      "last_updated": 1680847200
+    },
+    {
+      "conversation_id": "messaging_conversation_2f17ce106678",
+      "title": "Progress Update with Hector Lopez",
+      "participant_ids": [
+        "npc_010",
+        "npc_007"
+      ],
+      "messages": [
+        {
+          "sender_id": "npc_010",
+          "timestamp": 1680878400,
+          "content": "Hi Hector, I wanted to update you on my team's progress. We've completed the framing for the west wing, but we faced some delays due to material shortages. Let me know if you need any further details!",
+          "attachment_name": "",
+          "message_id": "msg_subcontractor_progress_report_001"
+        }
+      ],
+      "last_updated": 1680878400
+    },
+    {
+      "conversation_id": "messaging_conversation_479b7127b02f",
+      "title": "Daily Logs Compilation for Client",
+      "participant_ids": [
+        "persona_003",
+        "client@luxuryhospitality.com"
+      ],
+      "messages": [
+        {
+          "sender_id": "persona_003",
+          "timestamp": 1680854400,
+          "content": "I've just compiled the daily logs for you. Let me know if you need any additional information or clarification on the entries.",
+          "attachment_name": "Daily_Logs_Report.xlsx",
+          "message_id": "msg_compile_logs_for_client_001"
+        }
+      ],
+      "last_updated": 1680854400
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775153951.0,
+      "user_id": "persona_004",
+      "title": "Hey team, we need to finalize the schedules for the Maravilla Resort project ASAP. Please send me your latest updates!",
+      "conversation_id": "messaging_conversation_noise_000001"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775245744.0,
+      "user_id": "npc_006",
+      "title": "Guys, we\u2019re missing some steel beams at the La Isla site. Need an update on delivery ASAP!",
+      "conversation_id": "messaging_conversation_noise_000002"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775246101.0,
+      "user_id": "persona_002",
+      "title": "Quick reminder, I need everyone to submit their weekly reports by EOD today for the Pacific Waves project.",
+      "conversation_id": "messaging_conversation_noise_000003"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775246344.0,
+      "user_id": "npc_006",
+      "title": "Urgent! There's a water leak at the rooftop pool of the Oceanview Hotel. Can someone check it out now?",
+      "conversation_id": "messaging_conversation_noise_000004"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775249104.0,
+      "user_id": "npc_005",
+      "title": "I\u2019m still waiting on that concrete order for the Grand Mirage project. This delay is starting to impact our timeline.",
+      "conversation_id": "messaging_conversation_noise_000005"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775249584.0,
+      "user_id": "npc_006",
+      "title": "Can someone confirm the crane availability for the Riviera project? We need it for next week!",
+      "conversation_id": "messaging_conversation_noise_000006"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775250424.0,
+      "user_id": "persona_004",
+      "title": "Reminder: We have the safety meeting tomorrow at 10am at the main site. Don\u2019t forget!",
+      "conversation_id": "messaging_conversation_noise_000007"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775254744.0,
+      "user_id": "npc_006",
+      "title": "The drywall delivery for Cielo Resort got pushed back again. Can we figure out a workaround?",
+      "conversation_id": "messaging_conversation_noise_000008"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775427629.0,
+      "user_id": "persona_002",
+      "title": "We need to expedite the permitting process for the Enclave project. It's critical to keep on schedule.",
+      "conversation_id": "messaging_conversation_noise_000009"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775494962.0,
+      "user_id": "persona_002",
+      "title": "Heads up, the inspection for the Azure Heights building is tomorrow. Make sure everything is in order!",
+      "conversation_id": "messaging_conversation_noise_000010"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775500131.0,
+      "user_id": "npc_007",
+      "title": "Sofia Ortiz: Hey team! Can someone give me a quick update on the flooring install at Cielo Resort? We need to stay on top of this.",
+      "conversation_id": "messaging_conversation_noise_000041"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775501302.0,
+      "user_id": "npc_006",
+      "title": "Carlos Figueroa: Urgent! The concrete pour for Azure Heights is delayed due to weather. Need a plan B ASAP.",
+      "conversation_id": "messaging_conversation_noise_000042"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775501391.0,
+      "user_id": "persona_003",
+      "title": "Hector Lopez: All foremen, please confirm that your teams are ready for the safety drill tomorrow. We can\u2019t afford any lapses.",
+      "conversation_id": "messaging_conversation_noise_000043"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775501571.0,
+      "user_id": "persona_001",
+      "title": "Victor Carbajal: I need everyone to prioritize the final touches at Enclave project. We\u2019re aiming for client walkthrough next week.",
+      "conversation_id": "messaging_conversation_noise_000044"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775501931.0,
+      "user_id": "persona_005",
+      "title": "Maria Elena: Quick heads up! The HVAC units for Riviera project are still not here. I\u2019ll follow up with the supplier.",
+      "conversation_id": "messaging_conversation_noise_000045"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775502651.0,
+      "user_id": "npc_010",
+      "title": "Fernando Cruz: Yo! Is anyone else having issues with the scaffolding at Azure Heights? It feels unstable.",
+      "conversation_id": "messaging_conversation_noise_000046"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775504091.0,
+      "user_id": "persona_001",
+      "title": "Victor Carbajal: Please ensure all inspection reports for Cielo Resort are submitted by end of day. This is critical for our timeline.",
+      "conversation_id": "messaging_conversation_noise_000047"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775507331.0,
+      "user_id": "npc_006",
+      "title": "Carlos Figueroa: Can we get the landscaping team on-site for Riviera once the concrete is set? Need to keep it moving.",
+      "conversation_id": "messaging_conversation_noise_000048"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775508427.0,
+      "user_id": "npc_005",
+      "title": "Ana Guerrero: Just a reminder, we\u2019re running low on drywall for Enclave. Need to reorder soon or we\u2019ll hit a snag.",
+      "conversation_id": "messaging_conversation_noise_000049"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775510623.0,
+      "user_id": "npc_005",
+      "title": "Ana Guerrero: Hey team! I got a call from the supplier. The glass for Azure Heights is shipping tomorrow, so keep an eye out.",
+      "conversation_id": "messaging_conversation_noise_000050"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775520267.0,
+      "user_id": "npc_003",
+      "title": "David Bueno: Hey team, can we get a status update on the last inspection reports for Cielo Resort? We need them ASAP to avoid delays.",
+      "conversation_id": "messaging_conversation_noise_000071"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775522390.0,
+      "user_id": "persona_003",
+      "title": "Hector Lopez: Just heard from the team at Riviera. The concrete pour is set for tomorrow. We need everyone there early!",
+      "conversation_id": "messaging_conversation_noise_000072"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775526190.0,
+      "user_id": "npc_011",
+      "title": "Valeria Santos: Quick heads up, we\u2019re running low on the exterior paint for Azure Heights. I\u2019ll place a reorder but need approvals fast.",
+      "conversation_id": "messaging_conversation_noise_000073"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775583207.0,
+      "user_id": "persona_004",
+      "title": "Octavio Franco: Guys, we need to finalize the budget for Enclave by EOD. Let\u2019s push to get this sorted!",
+      "conversation_id": "messaging_conversation_noise_000074"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775586150.0,
+      "user_id": "persona_002",
+      "title": "Andres Carbajal: The deadline for the landscaping at Cielo Resort is tight. Can someone confirm the last delivery date for the plants?",
+      "conversation_id": "messaging_conversation_noise_000075"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775591809.0,
+      "user_id": "npc_005",
+      "title": "Ana Guerrero: Reminder! The insulation for Riviera is delayed. We need to figure out an alternative ASAP.",
+      "conversation_id": "messaging_conversation_noise_000076"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775592049.0,
+      "user_id": "npc_007",
+      "title": "Sofia Ortiz: Can someone update me on the status of the foundations at Azure Heights? We\u2019re getting pressure from upper management.",
+      "conversation_id": "messaging_conversation_noise_000077"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775592409.0,
+      "user_id": "npc_005",
+      "title": "Ana Guerrero: Just got off the phone with the drywall supplier. They can deliver by Friday if we confirm now. Who can approve?",
+      "conversation_id": "messaging_conversation_noise_000078"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775593069.0,
+      "user_id": "npc_010",
+      "title": "Fernando Cruz: Yo! The scaffolding issue at Azure Heights is getting worse. We need to address this before someone gets hurt.",
+      "conversation_id": "messaging_conversation_noise_000079"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775593069.0,
+      "user_id": "npc_006",
+      "title": "Carlos Figueroa: Anyone seen the generator for Cielo Resort? We need it up and running by tomorrow morning.",
+      "conversation_id": "messaging_conversation_noise_000080"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775594209.0,
+      "user_id": "persona_005",
+      "title": "Maria Elena: Omg, guys! We need to find an alternative for the tiles for Riviera. The last supplier just canceled, and we can't afford more delays!",
+      "conversation_id": "messaging_conversation_noise_000091"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775597689.0,
+      "user_id": "persona_005",
+      "title": "Maria Elena: Hey team, just a heads up! The furniture for Azure Heights is on backorder. Could someone check if we can source from a differnt vendor?",
+      "conversation_id": "messaging_conversation_noise_000092"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775599729.0,
+      "user_id": "persona_001",
+      "title": "Victor Carbajal: Team, I must emphasize the urgency regarding the safety compliance at all sites. We cannot compromise on safety standards. Please prioritize and report any issues immediately.",
+      "conversation_id": "messaging_conversation_noise_000093"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775599909.0,
+      "user_id": "persona_002",
+      "title": "Andres Carbajal: Urgent! We need to accelerate the framing at Cielo Resort. The client is stressing over the timeline and we can't afford another hold up!",
+      "conversation_id": "messaging_conversation_noise_000094"
+    },
+    {
+      "messages": [],
+      "last_updated": 0.0,
+      "timestamp": 1775603075.0,
+      "user_id": "npc_005",
+      "title": "Ana Guerrero: Guys, we need the concrete for Azure Heights ASAP. The mix we ordered is still not here and we're losing precious time!",
+      "conversation_id": "messaging_conversation_noise_000095"
+    }
+  ],
+  "current_user_id": null,
+  "messages": []
+}

@@ -1,0 +1,175 @@
+{
+  "contacts": [
+    {
+      "contact_id": "ff45c209b9ec44a1aead0daa1e66a0b2",
+      "first_name": "Victor",
+      "last_name": "Carbajal",
+      "is_user": false,
+      "email": "victor.carbajal@cesarcarbajal.com",
+      "job": "CEO",
+      "description": "CEO in executive"
+    },
+    {
+      "contact_id": "0c1d8cc46ee445e8a95722bc6a159a3f",
+      "first_name": "Andres",
+      "last_name": "Carbajal",
+      "is_user": false,
+      "email": "andres.carbajal@cesarcarbajal.com",
+      "job": "Project Director",
+      "description": "Project Director in project_management"
+    },
+    {
+      "contact_id": "f4ef7ce9f738455fbf75abc348103411",
+      "first_name": "Hector",
+      "last_name": "Lopez",
+      "is_user": false,
+      "email": "hector.lopez@cesarcarbajal.com",
+      "job": "General Superintendent",
+      "description": "General Superintendent in site_management"
+    },
+    {
+      "contact_id": "ffe4c0ecbd5d421a92e6db3c8feb9850",
+      "first_name": "Octavio",
+      "last_name": "Franco",
+      "is_user": false,
+      "email": "octavio.franco@cesarcarbajal.com",
+      "job": "Project Controls Manager",
+      "description": "Project Controls Manager in project_management"
+    },
+    {
+      "contact_id": "e948885ea9bf4b7fb38e692820e9d65f",
+      "first_name": "Maria",
+      "last_name": "Elena",
+      "is_user": false,
+      "email": "maria.elena@cesarcarbajal.com",
+      "job": "Procurement Specialist",
+      "description": "Procurement Specialist in procurement"
+    },
+    {
+      "contact_id": "a5ecf1eb10a14fcc986fbd60c9617420",
+      "first_name": "Liam",
+      "last_name": "Abdallah",
+      "is_user": false,
+      "email": "liam.abdallah@cesarcarbajal.com",
+      "job": "Site Engineer",
+      "description": "Site Engineer in site_management"
+    },
+    {
+      "contact_id": "002e770500ad493a8b78ac8f382f0bea",
+      "first_name": "Isabella",
+      "last_name": "Mendes",
+      "is_user": false,
+      "email": "isabella.mendes@cesarcarbajal.com",
+      "job": "Safety Officer",
+      "description": "Safety Officer in site_management"
+    },
+    {
+      "contact_id": "321be8a986f7468daf1d63e912fc4e44",
+      "first_name": "David",
+      "last_name": "Bueno",
+      "is_user": false,
+      "email": "david.bueno@cesarcarbajal.com",
+      "job": "Document Control",
+      "description": "Document Control in administration"
+    },
+    {
+      "contact_id": "c6451d104e794ee3b3c3535fda5be1e2",
+      "first_name": "Pablo",
+      "last_name": "Villa",
+      "is_user": false,
+      "email": "pablo.villa@cesarcarbajal.com",
+      "job": "Cost Control Manager",
+      "description": "Cost Control Manager in procurement"
+    },
+    {
+      "contact_id": "b9c34a5361554b0ab4c6e99845121fd8",
+      "first_name": "Ana",
+      "last_name": "Guerrero",
+      "is_user": false,
+      "email": "ana.guerrero@cesarcarbajal.com",
+      "job": "Materials Coordinator",
+      "description": "Materials Coordinator in procurement"
+    },
+    {
+      "contact_id": "31709ac7eb6648a38cc1308682879f6e",
+      "first_name": "Carlos",
+      "last_name": "Figueroa",
+      "is_user": false,
+      "email": "carlos.figueroa@cesarcarbajal.com",
+      "job": "Senior Foreman",
+      "description": "Senior Foreman in site_management"
+    },
+    {
+      "contact_id": "236b0896f41649afa1e0c24adeea5e73",
+      "first_name": "Sofia",
+      "last_name": "Ortiz",
+      "is_user": false,
+      "email": "sofia.ortiz@cesarcarbajal.com",
+      "job": "Assistant Project Manager",
+      "description": "Assistant Project Manager in project_management"
+    },
+    {
+      "contact_id": "fb4901bd94134e7ca524c89d71abb52f",
+      "first_name": "Jorge",
+      "last_name": "Salinas",
+      "is_user": false,
+      "email": "jorge.salinas@cesarcarbajal.com",
+      "job": "HR Coordinator",
+      "description": "HR Coordinator in administration"
+    },
+    {
+      "contact_id": "ad407d7122b44c0a8217ab8854a966e1",
+      "first_name": "Lucia",
+      "last_name": "Reyes",
+      "is_user": false,
+      "email": "lucia.reyes@cesarcarbajal.com",
+      "job": "Supply Chain Analyst",
+      "description": "Supply Chain Analyst in procurement"
+    },
+    {
+      "contact_id": "4bc6eef0a068435693da92ebbfafdfef",
+      "first_name": "Fernando",
+      "last_name": "Cruz",
+      "is_user": false,
+      "email": "fernando.cruz@cesarcarbajal.com",
+      "job": "Construction Laborer",
+      "description": "Construction Laborer in site_management"
+    },
+    {
+      "contact_id": "3a1d35e634924747b7ea400b054677ab",
+      "first_name": "Valeria",
+      "last_name": "Santos",
+      "is_user": false,
+      "email": "valeria.santos@cesarcarbajal.com",
+      "job": "Executive Assistant",
+      "description": "Executive Assistant in administration"
+    },
+    {
+      "contact_id": "e04ddf03cb4544749e9a27b3af2b9631",
+      "first_name": "Rafael",
+      "last_name": "Mendoza",
+      "is_user": false,
+      "email": "rafael.mendoza@cesarcarbajal.com",
+      "job": "Field Coordinator",
+      "description": "Field Coordinator in project_management"
+    },
+    {
+      "contact_id": "contacts_contact_7a0228a2fb9f",
+      "first_name": "Pablo",
+      "last_name": "Villa",
+      "is_user": true,
+      "gender": "Male",
+      "age": 34,
+      "nationality": "American",
+      "city_living": "Los Angeles",
+      "country": "USA",
+      "status": "Active",
+      "job": "Cost Control Manager",
+      "description": "Responsible for tracking and managing project expenses.",
+      "phone": "(555) 123-4567",
+      "email": "pablo.villa@cesarcarbajalconstruction.com",
+      "address": "1234 Construction Way, Los Angeles, CA 90001"
+    }
+  ],
+  "current_user_id": null
+}
