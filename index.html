@@ -436,6 +436,17 @@
         .linear-assignee { font-size: 0.82em; color: #94a3b8; white-space: nowrap; }
         .light-mode .linear-assignee { color: #6b7280; }
         .linear-date { font-size: 0.78em; color: #64748b; white-space: nowrap; }
+        .linear-issue-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74em; padding: 2px 7px; border-radius: 8px;
+            background: #1f2937; color: #a5b4fc; white-space: nowrap; flex-shrink: 0;
+        }
+        .light-mode .linear-issue-id { background: #eef2ff; color: #4338ca; }
+        .linear-comment-pill {
+            font-size: 0.72em; padding: 2px 8px; border-radius: 10px;
+            background: #0f766e; color: #ccfbf1; white-space: nowrap;
+        }
+        .light-mode .linear-comment-pill { background: #ccfbf1; color: #0f766e; }
         .linear-issue-expand {
             padding: 16px 20px 20px 42px;
             background: #0a0e1a; border-bottom: 2px solid #1e293b; animation: fadeIn 0.2s;
@@ -447,6 +458,28 @@
         .light-mode .linear-issue-expand-desc { color: #374151; }
         .linear-issue-expand-meta { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; font-size: 0.82em; color: #94a3b8; }
         .light-mode .linear-issue-expand-meta { color: #6b7280; }
+        .linear-issue-comments {
+            margin-top: 14px; border-top: 1px dashed #334155; padding-top: 12px;
+        }
+        .light-mode .linear-issue-comments { border-top: 1px dashed #d1d5db; }
+        .linear-issue-comments-title {
+            font-size: 0.82em; font-weight: 700; color: #a5b4fc; margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .light-mode .linear-issue-comments-title { color: #4338ca; }
+        .linear-issue-comment-item {
+            background: #111827; border: 1px solid #1f2937; border-radius: 8px;
+            padding: 9px 11px; margin-bottom: 8px;
+        }
+        .light-mode .linear-issue-comment-item { background: #f9fafb; border: 1px solid #e5e7eb; }
+        .linear-issue-comment-top {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+        }
+        .linear-issue-comment-author { font-size: 0.82em; font-weight: 600; color: #e2e8f0; }
+        .light-mode .linear-issue-comment-author { color: #111827; }
+        .linear-issue-comment-date { font-size: 0.74em; color: #64748b; }
+        .linear-issue-comment-body { font-size: 0.84em; color: #cbd5e1; line-height: 1.55; white-space: pre-wrap; }
+        .light-mode .linear-issue-comment-body { color: #374151; }
 
         .linear-sub-content { display: none; }
         .linear-sub-content.active { display: block; }
@@ -642,6 +675,7 @@
             <div id="section-linear" class="section">
                 <div class="content-padded">
                     <h2>📋 Linear <span style="font-size:0.5em;font-weight:400;color:#64748b;" id="linear-count-label"></span></h2>
+                    <p id="linear-comment-example" style="margin-top:-8px;margin-bottom:14px;font-size:0.86em;color:#94a3b8;"></p>
                     <div class="linear-app">
                         <div class="linear-tabs" id="linear-tabs">
                             <button class="active" onclick="showLinearTab('issues',this)">Issues</button>
@@ -699,11 +733,22 @@ let emailPage = 1, emailFiltered = [], emailExpanded = null;
 let slackMsgPage = 1, slackMsgFiltered = [], slackActiveChannel = null;
 let slackThreadGroups = new Map(), slackThreadRoots = [], slackActiveThreadTs = null;
 let linearIssuePage = 1, linearIssueFiltered = [], linearExpanded = null;
+let linearCommentCounts = {}, linearIssueById = {};
+let linearCommentsByIssue = {};
 let msgActiveConvo = null;
 
 const COLORS = ['#e11d48','#2563eb','#059669','#d97706','#7c3aed','#0891b2','#be123c','#4f46e5','#15803d','#c2410c','#6d28d9','#0e7490','#9f1239','#4338ca','#166534','#9a3412'];
 function hashColor(str) { let h=0; for(let i=0;i<(str||'').length;i++) h=str.charCodeAt(i)+((h<<5)-h); return COLORS[Math.abs(h)%COLORS.length]; }
-function initials(name) { if(!name)return'?'; const p=name.split(/\s+/); return p.length>=2?(p[0][0]+p[p.length-1][0]).toUpperCase():name.substring(0,2).toUpperCase(); }
+function initials(name) {
+    if (!name) return '?';
+    const safe = String(name).trim();
+    if (!safe) return '?';
+    const parts = safe.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+        return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+    }
+    return safe.substring(0, 2).toUpperCase();
+}
 
 function toggleTheme() {
     document.body.classList.toggle('light-mode');
@@ -1158,8 +1203,30 @@ function renderLinear() {
     const lin=DATA.linear||{};
     const users=lin.users||[]; const teams=lin.teams||[]; const projects=lin.projects||[];
     const issues=lin.issues||[]; const comments=lin.comments||[];
+    linearIssueById = Object.fromEntries(issues.map(i => [i.id, i]));
+    linearCommentCounts = comments.reduce((acc, c) => {
+        const key = c.issue_id || '';
+        if (!key) return acc;
+        acc[key] = (acc[key] || 0) + 1;
+        return acc;
+    }, {});
+    linearCommentsByIssue = comments.reduce((acc, c) => {
+        const key = c.issue_id || '';
+        if (!key) return acc;
+        if (!acc[key]) acc[key] = [];
+        acc[key].push(c);
+        return acc;
+    }, {});
+    Object.keys(linearCommentsByIssue).forEach(key => {
+        linearCommentsByIssue[key].sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+    });
     document.getElementById('stat-linear-issues').textContent=issues.length;
     document.getElementById('linear-count-label').textContent=`(${teams.length} teams · ${projects.length} projects · ${issues.length} issues · ${comments.length} comments)`;
+    const exampleIssueId = Object.entries(linearCommentCounts).sort((a,b)=>b[1]-a[1])[0]?.[0];
+    const exampleTitle = exampleIssueId ? (linearIssueById[exampleIssueId]?.title || 'Unknown issue') : '';
+    document.getElementById('linear-comment-example').textContent = exampleIssueId
+        ? `Example issue with comments: ${exampleIssueId} (${linearCommentCounts[exampleIssueId]} comments) — ${exampleTitle}`
+        : 'No comment-linked issues found in this dataset.';
 
     document.getElementById('linear-teams-tbody').innerHTML=teams.map(t=>`<tr><td><strong>${esc(t.name)}</strong></td><td><code style="background:#1e293b;padding:2px 6px;border-radius:3px;font-size:0.85em;color:#818cf8;">${esc(t.key)}</code></td><td>${esc(t.description)}</td><td>${t.is_archived?'Yes':'No'}</td></tr>`).join('');
     document.getElementById('linear-projects-tbody').innerHTML=projects.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.team_id)}</td><td style="max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.description)}</td><td>${esc(p.state||'-')}</td><td>${prioritySvg(p.priority)}</td></tr>`).join('');
@@ -1169,7 +1236,7 @@ function renderLinear() {
             ${avatarHtml(resolveUser(c.author_id,'linear'),'sm')}
             <span class="linear-comment-author">${esc(resolveUser(c.author_id,'linear'))}</span>
             <span class="linear-comment-date">${fmtShortDate(c.created_at)}</span>
-            <span class="linear-comment-issue">on ${esc(c.issue_id)}</span>
+            <span class="linear-comment-issue">on ${esc(c.issue_id)}${linearIssueById[c.issue_id]?.title ? ` — ${esc(linearIssueById[c.issue_id].title)}` : ''}</span>
         </div>
         <div class="linear-comment-body">${esc(c.body)}</div>
     </div>`).join('');
@@ -1181,7 +1248,7 @@ function filterLinearIssues() {
     const prio=document.getElementById('linear-priority-filter')?.value||'';
     linearIssueFiltered=(DATA.linear?.issues||[]).filter(i=>{
         if(prio!==''&&String(i.priority)!==prio)return false;
-        if(q&&!`${i.title} ${i.description} ${resolveUser(i.assignee_id,'linear')} ${i.team_id} ${i.department||''}`.toLowerCase().includes(q))return false;
+        if(q&&!`${i.id || ''} ${i.title} ${i.description} ${resolveUser(i.assignee_id,'linear')} ${i.team_id} ${i.department||''}`.toLowerCase().includes(q))return false;
         return true;
     });
     linearIssuePage=1; linearExpanded=null; renderLinearIssuePage();
@@ -1191,11 +1258,15 @@ function renderLinearIssuePage() {
     document.getElementById('linear-issue-list').innerHTML=page.map((issue,i)=>{
         const idx=(linearIssuePage-1)*PAGE_SIZE+i;
         const name=resolveUser(issue.assignee_id,'linear');
+        const commentCount = linearCommentCounts[issue.id] || 0;
+        const issueComments = linearCommentsByIssue[issue.id] || [];
         let html=`<div class="linear-issue-row" onclick="toggleLinearIssue(${idx})">
             ${prioritySvg(issue.priority)}
+            <span class="linear-issue-id">${esc(issue.id || 'no-id')}</span>
             <div class="linear-issue-title">${esc(issue.title)}</div>
             <div class="linear-issue-meta">
                 ${issue.department?`<span class="linear-dept-tag">${esc(issue.department)}</span>`:''}
+                ${commentCount?`<span class="linear-comment-pill">💬 ${commentCount}</span>`:''}
                 <span class="linear-assignee">${avatarHtml(name,'sm')} </span>
                 <span class="linear-date">${fmtShortDate(issue.created_at)}</span>
             </div>
@@ -1205,12 +1276,27 @@ function renderLinearIssuePage() {
                 <div class="linear-issue-expand-title">${esc(issue.title)}</div>
                 <div class="linear-issue-expand-desc">${esc(issue.description||'No description')}</div>
                 <div class="linear-issue-expand-meta">
+                    <span>🆔 Issue ID: ${esc(issue.id || 'n/a')}</span>
                     <span>👤 Assignee: ${esc(name)}</span>
                     <span>🏢 Team: ${esc(issue.team_id)}</span>
                     ${issue.department?`<span>📂 Dept: ${esc(issue.department)}</span>`:''}
                     ${issue.due_date?`<span>📅 Due: ${esc(issue.due_date)}</span>`:''}
                     <span>🕐 Created: ${fmtTs(issue.created_at)}</span>
+                    <span>💬 Comments: ${commentCount}</span>
                     ${issue.actor_role?`<span>🎭 Role: ${esc(issue.actor_role)}</span>`:''}
+                </div>
+                <div class="linear-issue-comments">
+                    <div class="linear-issue-comments-title">Comments</div>
+                    ${issueComments.length
+                        ? issueComments.map(c => `<div class="linear-issue-comment-item">
+                            <div class="linear-issue-comment-top">
+                                ${avatarHtml(resolveUser(c.author_id,'linear'),'sm')}
+                                <span class="linear-issue-comment-author">${esc(resolveUser(c.author_id,'linear'))}</span>
+                                <span class="linear-issue-comment-date">${fmtTs(c.created_at)}</span>
+                            </div>
+                            <div class="linear-issue-comment-body">${esc(c.body || '')}</div>
+                        </div>`).join('')
+                        : '<div class="linear-issue-comment-body" style="color:#64748b;">No comments yet for this issue.</div>'}
                 </div>
             </div>`;
         }
